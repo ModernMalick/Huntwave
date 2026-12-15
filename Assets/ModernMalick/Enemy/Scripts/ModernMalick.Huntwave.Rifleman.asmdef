@@ -1,0 +1,18 @@
+{
+    "name": "ModernMalick.Huntwave.Rifleman",
+    "rootNamespace": "ModernMalick",
+    "references": [
+        "ModernMalick.Huntwave",
+        "ModernMalick.Core",
+        "Unity.AI.Navigation"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

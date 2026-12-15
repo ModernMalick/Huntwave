@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75edbd72001a22d46a260a09e9bad662, type: 3}
+  m_Name: Rifleman - Standard
+  m_EditorClassIdentifier: ModernMalick.Huntwave.Rifleman::ModernMalick.Huntwave.Rifleman.RiflemanData
+  maxHealth: 150
+  headshotMultiplier: 2
+  staggerDamage: 75
+  staggerDuration: 1.6
+  flinchCooldown: 0.35
+  retreatHealthFraction: 0.3
+  patrolSpeed: 1.4
+  combatSpeed: 2.4
+  runSpeed: 3.6
+  patrolTurnSpeed: 240
+  combatTurnSpeed: 480
+  patrolWait: {x: 2, y: 4}
+  guardLookTime: {x: 3, y: 5}
+  visionDistance: 30
+  visionAngle: 130
+  peripheralDistance: 8
+  peripheralAngle: 200
+  visionMask:
+    serializedVersion: 2
+    m_Bits: 9
+  detectTimeNear: 0.5
+  detectTimeFar: 3
+  crouchDetectMultiplier: 0.55
+  movingDetectMultiplier: 1.4
+  peripheralDetectMultiplier: 0.5
+  waryDetectMultiplier: 1.75
+  suspicionThreshold: 0.35
+  awarenessDecayDelay: 1.5
+  awarenessDecayRate: 0.2
+  footstepHearingScale: 0.3
+  gunshotHearingRadius: 25
+  reloadHearingRadius: 15
+  allyGunfireHearingRadius: 15
+  calloutRadius: 20
+  calloutDelay: {x: 0.4, y: 0.8}
+  allyDownRadius: 12
+  reactionTime: 0.35
+  minRange: 7
+  preferredRange: 12
+  maxRange: 20
+  spotSearchRadius: 16
+  spotSpacing: 4
+  strafeStep: {x: 1.5, y: 3}
+  lostSightTime: 2.5
+  flankDelay: 4
+  pushTargetHealthFraction: 0.4
+  searchDuration: 8
+  searchRadius: 8
+  windupTime: 0.75
+  lockTime: 0.2
+  shotsPerVolley: 3
+  shotInterval: 0.16
+  volleyCooldown: {x: 1.8, y: 2.4}
+  maxAttackers: 2
+  volleyStagger: 0.5
+  tokenRecovery: 1
+  projectileDamage: 6
+  projectileSpeed: 22
+  projectileRadius: 0.12
+  projectileLifetime: 3
+  fireHeight: 1.5
+  hitMask:
+    serializedVersion: 2
+    m_Bits: 9

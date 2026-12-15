@@ -7,11 +7,11 @@ namespace ModernMalick.Huntwave
     {
         [SerializeField] private PlayerCamera playerCamera;
         [SerializeField] private GameObject crosshair;
-        
-        [Header("Movement")]
-        [SerializeField] private PlayerMovementPhysics playerMovement;
+
+        [Header("Movement")] [SerializeField] private PlayerMovementController playerMovementController;
+        [SerializeField] private PlayerMovementPhysics playerMovementPhysics;
         [SerializeField, Range(0,1)] private float adsSpeedMultiplier;
-        
+
         private PlayerEquipment _playerEquipment;
         private Gun _activeGun;
         private float _currentMultiplier;
@@ -27,13 +27,13 @@ namespace ModernMalick.Huntwave
         private void HandleActiveEquipmentChanged(Equipment newEquipment)
         {
             UnsubscribeGun();
-            
+
             if (newEquipment is not Gun gun)
             {
                 _activeGun = null;
                 return;
             }
-            
+
             _activeGun = gun;
             _activeGun.OnShotFired += HandleGunShot;
             _activeGun.OnAdsChanged += playerCamera.ToggleAds;
@@ -51,7 +51,8 @@ namespace ModernMalick.Huntwave
             var newMultiplier = adsActive ? adsSpeedMultiplier : 1 / adsSpeedMultiplier;
             if (Mathf.Approximately(newMultiplier, _currentMultiplier)) return;
             _currentMultiplier = newMultiplier;
-            playerMovement.MultiplySpeed(_currentMultiplier);
+            playerMovementController.SetCanSprint(!adsActive);
+            playerMovementPhysics.MultiplySpeed(_currentMultiplier);
             crosshair.SetActive(!adsActive);
         }
 

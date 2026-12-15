@@ -2253,8 +2253,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0d56a26944949869384ed9edcc4bbe6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ModernMalick.Huntwave::ModernMalick.Huntwave.Player.Movement.Vertical.PlayerJump
-  playerGround: {fileID: 1395628300060005825}
   jumpVelocity: 6
+  playerGround: {fileID: 1395628300060005825}
+  playerHeight: {fileID: 7851692241578344476}
 --- !u!114 &7158584760917998764
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2379,7 +2380,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: ModernMalick.Huntwave::ModernMalick.Huntwave.PlayerGun
   playerCamera: {fileID: 4454042067392789665}
   crosshair: {fileID: 164566606389818726}
-  playerMovement: {fileID: 8239263078360324200}
+  playerMovementController: {fileID: 3581947890754316513}
+  playerMovementPhysics: {fileID: 8239263078360324200}
   adsSpeedMultiplier: 0.75
 --- !u!1001 &2640019079269003386
 PrefabInstance:

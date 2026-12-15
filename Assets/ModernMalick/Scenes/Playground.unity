@@ -1480,6 +1480,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy - Projectile
       objectReference: {fileID: 0}
+    - target: {fileID: 3646080862905869178, guid: f779a7b9a2a4edc4388b67cefb913000, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4576768722669653698, guid: f779a7b9a2a4edc4388b67cefb913000, type: 3}
       propertyPath: m_LocalPosition.x
       value: -5
@@ -1719,10 +1723,6 @@ PrefabInstance:
     - target: {fileID: 1592991198897147394, guid: 98c5aff5e6e05854384b4be6b8d21db0, type: 3}
       propertyPath: m_SizeDelta.y
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2240038221760056340, guid: 98c5aff5e6e05854384b4be6b8d21db0, type: 3}
-      propertyPath: damage
-      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 3530829961684997420, guid: 98c5aff5e6e05854384b4be6b8d21db0, type: 3}
       propertyPath: m_Name

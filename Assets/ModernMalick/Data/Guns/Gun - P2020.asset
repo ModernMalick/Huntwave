@@ -33,4 +33,4 @@ MonoBehaviour:
   falloffStartDistance: 10
   falloffEndDistance: 25
   maxRange: 50
-  noiseRadius: 20
+  noiseRadius: 100

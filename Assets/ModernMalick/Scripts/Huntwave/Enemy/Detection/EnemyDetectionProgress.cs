@@ -1,0 +1,46 @@
+using ModernMalick.UI;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace ModernMalick.Huntwave
+{
+    [RequireComponent(typeof(DynamicProgress))]
+    public class EnemyDetectionProgress : MonoBehaviour
+    {
+        [SerializeField] private EnemyDetection detection;
+        [SerializeField] private Image fillBar;
+
+        [Header("State Colors")]
+        [SerializeField] private Color idleColor = Color.white;
+        [SerializeField] private Color suspiciousColor = Color.yellow;
+        [SerializeField] private Color aggroColor = Color.red;
+
+        private DynamicProgress _progress;
+
+        private void Awake() => _progress = GetComponent<DynamicProgress>();
+
+        private void Start() => HandleAlertStateChanged(detection.CurrentState);
+
+        private void OnEnable()
+        {
+            detection.OnAwarenessChanged += _progress.UpdateProgress;
+            detection.OnAlertStateChanged += HandleAlertStateChanged;
+        }
+
+        private void OnDisable()
+        {
+            detection.OnAwarenessChanged -= _progress.UpdateProgress;
+            detection.OnAlertStateChanged -= HandleAlertStateChanged;
+        }
+
+        private void HandleAlertStateChanged(EnemyAlertState state)
+        {
+            fillBar.color = state switch
+            {
+                EnemyAlertState.Suspicious => suspiciousColor,
+                EnemyAlertState.Aggro      => aggroColor,
+                _                     => idleColor
+            };
+        }
+    }
+}

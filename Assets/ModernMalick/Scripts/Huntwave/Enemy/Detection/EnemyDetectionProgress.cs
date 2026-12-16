@@ -9,6 +9,7 @@ namespace ModernMalick.Huntwave
     {
         [SerializeField] private EnemyDetection detection;
         [SerializeField] private Image fillBar;
+        [SerializeField] private HealthComponent health;
 
         [Header("State Colors")]
         [SerializeField] private Color idleColor = Color.white;
@@ -25,12 +26,14 @@ namespace ModernMalick.Huntwave
         {
             detection.OnAwarenessChanged += _progress.UpdateProgress;
             detection.OnAlertStateChanged += HandleAlertStateChanged;
+            health.OnHealthDepleted += HideProgress;
         }
 
         private void OnDisable()
         {
             detection.OnAwarenessChanged -= _progress.UpdateProgress;
             detection.OnAlertStateChanged -= HandleAlertStateChanged;
+            health.OnHealthDepleted -= HideProgress;
         }
 
         private void HandleAlertStateChanged(EnemyAlertState state)
@@ -42,5 +45,7 @@ namespace ModernMalick.Huntwave
                 _                     => idleColor
             };
         }
+
+        private void HideProgress() => gameObject.SetActive(false);
     }
 }

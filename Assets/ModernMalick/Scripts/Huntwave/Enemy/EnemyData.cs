@@ -28,5 +28,9 @@ namespace ModernMalick.Huntwave
         [Header("Patrol")]
         public float patrolRadius = 10f;
         public float patrolDelay = 2.5f;
+
+        [Header("Health")]
+        public int health = 100;
+        public float weakpointMultiplier = 2;
     }
 }

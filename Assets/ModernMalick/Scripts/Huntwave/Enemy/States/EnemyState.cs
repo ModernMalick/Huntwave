@@ -8,6 +8,6 @@ namespace ModernMalick.Huntwave
     {
         protected Enemy enemy;
 
-        private void Awake() => enemy = GetComponent<Enemy>();
+        protected virtual void Awake() => enemy = GetComponent<Enemy>();
     }
 }

@@ -16,7 +16,7 @@ MonoBehaviour:
   fireMode: 0
   burstCount: 3
   burstDelay: 0.05
-  pelletDamage: 50
+  pelletDamage: 25
   pelletCount: 1
   pelletSpeed: 100
   baseSpread: 1.5

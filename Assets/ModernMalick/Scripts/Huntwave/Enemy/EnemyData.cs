@@ -21,5 +21,12 @@ namespace ModernMalick.Huntwave
         public float awarenessDecayRate = 0.25f;
         public LayerMask visionMask;
         public float alertRadius = 15f;
+
+        [Header("Movement")]
+        public float moveSpeed;
+
+        [Header("Patrol")]
+        public float patrolRadius = 10f;
+        public float patrolDelay = 2.5f;
     }
 }

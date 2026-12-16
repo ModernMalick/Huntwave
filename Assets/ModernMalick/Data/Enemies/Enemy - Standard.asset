@@ -25,3 +25,6 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 9
   alertRadius: 25
+  moveSpeed: 2
+  patrolRadius: 10
+  patrolDelay: 5

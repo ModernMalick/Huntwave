@@ -7,8 +7,9 @@ namespace ModernMalick.Huntwave
     [RequireComponent(typeof(DynamicProgress))]
     public class EnemyDetectionProgress : MonoBehaviour
     {
-        [SerializeField] private EnemyDetection detection;
+        [Header("Components")]
         [SerializeField] private Image fillBar;
+        [SerializeField] private EnemyDetection detection;
         [SerializeField] private HealthComponent health;
 
         [Header("State Colors")]

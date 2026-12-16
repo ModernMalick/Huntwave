@@ -12,6 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c79827849b6c4db1b390b6c5c8cb33f0, type: 3}
   m_Name: Enemy - Standard
   m_EditorClassIdentifier: ModernMalick.Huntwave::ModernMalick.Huntwave.EnemyData
+  health: 200
+  weakpointMultiplier: 2
+  moveSpeed: 2
+  patrolRadius: 10
+  patrolDelay: 5
   focusedDistance: 35
   focusedAngle: 90
   focusedFillTime: 0.3
@@ -25,6 +30,3 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 9
   alertRadius: 25
-  moveSpeed: 2
-  patrolRadius: 10
-  patrolDelay: 5

@@ -18,7 +18,7 @@ namespace ModernMalick.Huntwave
         public NavMeshAgent Agent { get; private set; }
         private HealthComponent _healthComponent;
 
-        private StateMachine _stateMachine;
+        public StateMachine StateMachine { get; private set; }
         private EnemyPatrol _patrol;
         private EnemyDeath _death;
 
@@ -28,7 +28,7 @@ namespace ModernMalick.Huntwave
             Agent.speed = data.moveSpeed;
             Target = GameObject.FindGameObjectWithTag("Player").transform;
             _healthComponent = GetComponent<HealthComponent>();
-            _stateMachine = GetComponent<StateMachine>();
+            StateMachine = GetComponent<StateMachine>();
             _patrol = GetComponent<EnemyPatrol>();
             _death = GetComponent<EnemyDeath>();
         }
@@ -38,12 +38,12 @@ namespace ModernMalick.Huntwave
         private void OnDisable() => _healthComponent.OnHealthDepleted -= HandleHealthDepleted;
 
 
-        private void Start() => _stateMachine.ChangeState(_patrol);
+        private void Start() => StateMachine.ChangeState(_patrol);
 
         private void HandleHealthDepleted()
         {
             Agent.enabled = false;
-            _stateMachine.ChangeState(_death);
+            StateMachine.ChangeState(_death);
         }
     }
 }

@@ -21,7 +21,7 @@ namespace ModernMalick.Huntwave
         {
             var projectile = _projectileFactory.GetFromPool().GetComponent<Projectile>();
             projectile.transform.position = projectileOrigin.position;
-            projectile.FireProjectile(transform.forward);
+            projectile.FireProjectile(enemyAttack.Target.position - projectile.transform.position);
         }
     }
 }

@@ -14,7 +14,6 @@ namespace ModernMalick.Huntwave
         [SerializeField] private float range;
         [SerializeField] private float radius;
         [SerializeField] private LayerMask targetMask;
-        [SerializeField] private float noiseRadius;
 
         public event Action OnAttackStarted;
         public event Action<RaycastHit> OnAttackImpact;
@@ -51,7 +50,6 @@ namespace ModernMalick.Huntwave
             if (!Physics.SphereCast(origin.position, radius, origin.forward, out var hit, range, targetMask, QueryTriggerInteraction.Ignore)) return;
             HealthComponent.TryModifyHealth(hit.collider.gameObject, -damage);
             OnAttackImpact?.Invoke(hit);
-            if(hit.collider != null) NoiseManager.Instance.EmitNoise(hit.point, noiseRadius);
         }
 
         private void EndAttack()

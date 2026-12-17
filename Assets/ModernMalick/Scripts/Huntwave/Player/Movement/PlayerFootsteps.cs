@@ -39,7 +39,6 @@ namespace ModernMalick.Huntwave
         private void EmitFootstep()
         {
             OnFootstepEmitted?.Invoke(transform.position, _currentFootstepRadius);
-            NoiseManager.Instance?.EmitNoise(transform.position, _currentFootstepRadius);
         }
     }
 }

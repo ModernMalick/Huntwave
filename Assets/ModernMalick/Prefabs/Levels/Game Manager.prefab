@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 8592956788971242283}
   - component: {fileID: 4424999784677114419}
   - component: {fileID: 9073898604904628985}
-  - component: {fileID: 6547549054433807838}
   m_Layer: 0
   m_Name: Game Manager
   m_TagString: Untagged
@@ -47,7 +46,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: ModernMalick.Core::ModernMalick.Core.Settings.FrameRate
   fpsTarget: 120
-  vSync: 1
+  vSync: 0
 --- !u!114 &9073898604904628985
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -61,16 +60,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: ModernMalick.Core::ModernMalick.Core.Settings.Cursor
   startHidden: 1
---- !u!114 &6547549054433807838
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8054789667879218583}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1fe0614d2af54f85b2984a30721f46f1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: ModernMalick.Huntwave::ModernMalick.Huntwave.Noise.NoiseManager
-  gizmoDuration: 1

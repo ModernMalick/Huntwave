@@ -5,11 +5,11 @@ namespace ModernMalick.Huntwave
     [RequireComponent(typeof(EnemyAttack))]
     public abstract class AEnemyAttackEffect : MonoBehaviour
     {
-        private EnemyAttack _enemyAttack;
+        protected EnemyAttack enemyAttack;
 
-        protected virtual void Awake() => _enemyAttack = GetComponent<EnemyAttack>();
-        private void OnEnable() => _enemyAttack.OnAttackExecuted += HandleAttack;
-        private void OnDisable() => _enemyAttack.OnAttackExecuted -= HandleAttack;
+        protected virtual void Awake() => enemyAttack = GetComponent<EnemyAttack>();
+        private void OnEnable() => enemyAttack.OnAttackExecuted += HandleAttack;
+        private void OnDisable() => enemyAttack.OnAttackExecuted -= HandleAttack;
 
         protected abstract void HandleAttack();
     }

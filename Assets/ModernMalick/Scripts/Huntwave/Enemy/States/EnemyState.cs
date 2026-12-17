@@ -8,10 +8,12 @@ namespace ModernMalick.Huntwave
     {
         [SerializeField] protected float crossFadeDuration = 0.1f;
 
+        public Transform Target { get; private set; }
         protected float delay;
         protected Animator animator;
 
         protected virtual void Awake() => animator = GetComponent<Animator>();
-        public void SetData(float newDelay) => delay = newDelay;
+        public void SetTarget(Transform newTarget) => Target = newTarget;
+        public void SetDelay(float newDelay) => delay = newDelay;
     }
 }

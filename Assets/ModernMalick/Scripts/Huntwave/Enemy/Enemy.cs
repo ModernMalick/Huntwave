@@ -60,7 +60,8 @@ namespace ModernMalick.Huntwave
             _agent.updateRotation = false;
             _agent.speed = data.walkSpeed;
             _chaseState.SetTarget(_target);
-            _attackState.SetData(data.attackDelay);
+            _attackState.SetTarget(_target);
+            _attackState.SetDelay(data.attackDelay);
             _stateMachine.ChangeState(_chaseState);
         }
 
@@ -68,7 +69,7 @@ namespace ModernMalick.Huntwave
         {
             if (_deathState.IsCurrentState) return;
 
-            var lookTarget = new Vector3(_target.position.x, 0, _target.position.z);
+            var lookTarget = new Vector3(_target.position.x, transform.position.y, _target.position.z);
             transform.LookAt(lookTarget);
 
             var localVelocity = transform.InverseTransformDirection(_agent.velocity).normalized;
@@ -89,7 +90,7 @@ namespace ModernMalick.Huntwave
 
         private bool IsTargetInSight()
         {
-            Physics.Raycast(eyes.position, _target.position - eyes.position, out var hit, data.maxRange);
+            Physics.Raycast(eyes.position, _target.position - eyes.position, out var hit);
             return hit.transform == _target;
         }
 

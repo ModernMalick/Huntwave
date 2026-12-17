@@ -485,7 +485,7 @@ GameObject:
   - component: {fileID: 8984571262014699708}
   - component: {fileID: 4115747785501219191}
   - component: {fileID: 222605809583703627}
-  m_Layer: 3
+  m_Layer: 2
   m_Name: ClimbCollider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2762,3 +2762,4 @@ MonoBehaviour:
   targetMask:
     serializedVersion: 2
     m_Bits: 385
+  noiseRadius: 0

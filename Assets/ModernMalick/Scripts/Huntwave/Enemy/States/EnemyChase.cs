@@ -7,7 +7,6 @@ namespace ModernMalick.Huntwave
     public class EnemyChase : EnemyState
     {
         private NavMeshAgent _agent;
-        private Transform _target;
 
         protected override void Awake()
         {
@@ -25,8 +24,8 @@ namespace ModernMalick.Huntwave
         public override void PhysicsTick()
         {
             base.PhysicsTick();
-            if (!_target)  return;
-            _agent.SetDestination(_target.position);
+            if (!Target)  return;
+            _agent.SetDestination(Target.position);
         }
 
         public override void Exit()
@@ -34,7 +33,5 @@ namespace ModernMalick.Huntwave
             _agent.isStopped = true;
             _agent.velocity = Vector2.zero;
         }
-
-        public void SetTarget(Transform target) => _target = target;
     }
 }

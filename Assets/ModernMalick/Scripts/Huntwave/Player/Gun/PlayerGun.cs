@@ -43,7 +43,6 @@ namespace ModernMalick.Huntwave
         private void HandleGunShot()
         {
             playerCamera.ApplyRecoil(_activeGun.Data.recoilData);
-            NoiseManager.Instance.EmitNoise(playerCamera.transform.position, _activeGun.Data.noiseRadius);
         }
 
         private void HandleAds(bool adsActive)

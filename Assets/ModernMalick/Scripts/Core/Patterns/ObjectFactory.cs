@@ -28,6 +28,9 @@ namespace ModernMalick.Patterns
         {
             var instance = Instantiate(prefab);
             var pooledObject = instance.GetComponent<PooledObject>();
+            if (pooledObject == null) {
+                pooledObject = instance.AddComponent<PooledObject>();
+            }
             pooledObject.Bind(this);
             return instance;
         }
@@ -40,7 +43,7 @@ namespace ModernMalick.Patterns
 
         private static void OnReturnToPool(GameObject instance)
         {
-            instance.GetComponent<PooledObject>().IsInPool = true; // set first so the OnDisable below doesn't release again
+            instance.GetComponent<PooledObject>().IsInPool = true;
             instance.SetActive(false);
         }
 

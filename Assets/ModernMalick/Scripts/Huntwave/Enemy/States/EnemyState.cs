@@ -3,11 +3,15 @@ using UnityEngine;
 
 namespace ModernMalick.Huntwave
 {
-    [RequireComponent(typeof(Enemy))]
+    [RequireComponent(typeof(Animator))]
     public class EnemyState : State
     {
-        protected Enemy enemy;
+        [SerializeField] protected float crossFadeDuration = 0.1f;
 
-        protected virtual void Awake() => enemy = GetComponent<Enemy>();
+        protected float delay;
+        protected Animator animator;
+
+        protected virtual void Awake() => animator = GetComponent<Animator>();
+        public void SetData(float newDelay) => delay = newDelay;
     }
 }

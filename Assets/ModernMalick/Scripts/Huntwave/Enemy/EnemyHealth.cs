@@ -6,7 +6,7 @@ namespace ModernMalick.Huntwave
     [RequireComponent(typeof(HealthComponent))]
     public class EnemyHealth : MonoBehaviour
     {
-        [SerializeField] private HealthComponent weakpoint;
+        [SerializeField] private HealthComponent weakPoint;
 
         private Enemy _enemy;
         private HealthComponent _health;
@@ -15,13 +15,12 @@ namespace ModernMalick.Huntwave
         {
             _enemy = GetComponent<Enemy>();
             _health = GetComponent<HealthComponent>();
-            _health.InitHealth(_enemy.Data.health);
         }
 
-        private void OnEnable() => weakpoint.OnHealthDecreased += HandleWeakpointDamage;
+        private void OnEnable() => weakPoint.OnHealthDecreased += HandleWeakpointDamage;
+        private void OnDisable() => weakPoint.OnHealthDecreased -= HandleWeakpointDamage;
 
-        private void OnDisable() => weakpoint.OnHealthDecreased -= HandleWeakpointDamage;
-
-        private void HandleWeakpointDamage(int delta) => _health.ModifyHealth(Mathf.RoundToInt(-delta * _enemy.Data.weakpointMultiplier));
+        private void HandleWeakpointDamage(int damage) =>
+            _health.ModifyHealth(Mathf.RoundToInt(-damage * _enemy.Data.weakpointMultiplier));
     }
 }

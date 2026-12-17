@@ -9,7 +9,7 @@ namespace ModernMalick.Huntwave.Projectiles
         [SerializeField] private float projectileSpeed;
         [SerializeField] private float maxDuration;
 
-        public event Action<Collision> OnCollision;
+        public event Action<Collider> OnCollision;
 
         private Rigidbody _rb;
         private bool _collided;
@@ -30,11 +30,11 @@ namespace ModernMalick.Huntwave.Projectiles
             Invoke(nameof(OnMaxDurationReached), maxDuration);
         }
 
-        private void OnCollisionEnter(Collision collision)
+        private void OnTriggerEnter(Collider other)
         {
             if (_collided) return;
             _collided = true;
-            OnCollision?.Invoke(collision);
+            OnCollision?.Invoke(other);
             gameObject.SetActive(false);
         }
 

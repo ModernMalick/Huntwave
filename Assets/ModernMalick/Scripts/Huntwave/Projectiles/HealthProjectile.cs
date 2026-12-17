@@ -15,6 +15,6 @@ namespace ModernMalick.Huntwave.Projectiles
 
         private void OnDisable() => _projectile.OnCollision -= HandleProjectileCollision;
 
-        private void HandleProjectileCollision(Collision collision) => HealthComponent.TryModifyHealth(collision.gameObject, healthDelta);
+        private void HandleProjectileCollision(Collider other) => HealthComponent.TryModifyHealth(other.gameObject, healthDelta);
     }
 }
